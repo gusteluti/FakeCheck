@@ -1,40 +1,21 @@
-# SO / IDE
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.ipynb_checkpoints/
-.venv/
-venv/
-env/
-
-# Dados e artefatos de treino (NÃO versionar datasets nem splits)
-training/data/raw/
-training/data/interim/
-training/data/processed/
-training/out/
-
-# Pesos do modelo
-training/model/
+# modelos e dados
+training/out_*/
 api/model/
+training/model/
+training/data/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
 
-# Logs
-logs/
-*.log
+# ambientes
+.venv/
+env/
+venv/
+node_modules/
+__pycache__/
+*.pyc
 
-# Node / Extensão (se usar bundler)
-extension/node_modules/
-extension/dist/
-extension/build/
-extension/.vite/
-*.map
-
-# Credenciais/ambiente
-*.env
-.env
-.env.*
+# editor
+.vscode/
