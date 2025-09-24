@@ -1,21 +1,6 @@
-# modelos e dados
 training/out_*/
-api/model/
 training/model/
 training/data/
-*.bin
-*.pt
-*.pth
-*.safetensors
-*.onnx
-
-# ambientes
 .venv/
-env/
-venv/
 node_modules/
 __pycache__/
-*.pyc
-
-# editor
-.vscode/
