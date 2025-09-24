@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>FakeCheck</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fc-wrap">
+    <header class="fc-header">
+      <img src="assets/logo.png" alt="FakeCheck" class="fc-logo"/>
+      <h1>FakeCheck</h1>
+    </header>
+
+    <label class="fc-label" for="inputText">Cole um texto para analisar</label>
+    <textarea id="inputText" rows="6" class="fc-input" placeholder="Cole aqui..."></textarea>
+
+    <div class="fc-actions">
+      <button id="analyzeBtn" class="fc-btn">Analisar</button>
+      <button id="analyzePageBtn" class="fc-btn fc-btn-ghost">Pegar texto da página</button>
+    </div>
+
+    <div id="resultCard" class="fc-card fc-hidden">
+      <div id="statusPill" class="fc-pill">—</div>
+
+      <div class="fc-confidence">
+        <span>Confiança</span>
+        <span id="confPerc">—</span>
+      </div>
+      <div class="fc-bar">
+        <div id="confBar" class="fc-bar-fill"></div>
+      </div>
+
+      <div id="message" class="fc-message">—</div>
+
+      <ul id="reasons" class="fc-reasons"></ul>
+    </div>
+
+    <div id="errorBox" class="fc-error fc-hidden"></div>
+
+    <footer class="fc-footer">
+      <small>Resultados são estimativas automáticas. Verifique fontes.</small>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

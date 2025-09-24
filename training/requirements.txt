@@ -1,0 +1,12 @@
+# Torch CPU (funciona em Windows/Mac/Linux)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+pandas==2.2.2
+numpy<2
+scikit-learn==1.4.2
+transformers==4.43.3
+datasets==2.20.0
+accelerate==0.31.0
+torch==2.2.2
+pyarrow>=15.0.0
+tqdm>=4.66.0
