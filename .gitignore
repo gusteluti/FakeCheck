@@ -1,6 +1,19 @@
-training/out_*/
+# modelos e dados (não versionar)
+api/model/
 training/model/
+training/out_*/
 training/data/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+
+# ambientes
 .venv/
+env/
+venv/
 node_modules/
 __pycache__/
+*.pyc
+.vscode/
