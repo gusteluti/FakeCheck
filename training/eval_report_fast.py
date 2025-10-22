@@ -2,34 +2,29 @@ import os, time, numpy as np, pandas as pd, torch
 from sklearn.metrics import classification_report, confusion_matrix
 from transformers import AutoTokenizer, AutoModelForSequenceClassification, DataCollatorWithPadding
 
-# ------- parâmetros rápidos -------
-SPLIT = os.getenv("SPLIT", "test")             # "test" ou "val"
+SPLIT = os.getenv("SPLIT", "test")
 MAX_LEN = int(os.getenv("MAX_LEN", "128"))
-BATCH = int(os.getenv("BATCH", "128"))         # aumente se couber na VRAM
-THRESH = float(os.getenv("THRESH", "0.50"))    # limiar de "verdadeira"
-MODEL_DIR = os.getenv("MODEL_DIR", "model")    # pasta salva após o treino
+BATCH = int(os.getenv("BATCH", "128"))
+THRESH = float(os.getenv("THRESH", "0.50"))
+MODEL_DIR = os.getenv("MODEL_DIR", "model")
 
-# ------- device / dtype -------
 device = "cuda" if torch.cuda.is_available() else "cpu"
 dtype = torch.float16 if device == "cuda" else torch.float32
-print(f"[info] device={device} | dtype={dtype} | split={SPLIT} | batch={BATCH}")
+print(f"[info] device={device} | split={SPLIT} | batch={BATCH}")
 
-# ------- carregar modelo/tokenizer -------
 tok = AutoTokenizer.from_pretrained(MODEL_DIR)
 model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR).to(device).eval()
 collator = DataCollatorWithPadding(tokenizer=tok)
 
-# ------- carregar dados -------
 df = pd.read_csv(f"data/processed/{SPLIT}.csv")
 y_true = (df["label"] == "provavel_verdadeira").astype(int).values
 texts = df["text"].astype(str).tolist()
 print(f"[info] exemplos: {len(texts)}")
 
-# ------- inferência em lotes com barra de progresso -------
 try:
     from tqdm import tqdm
 except Exception:
-    tqdm = lambda x, **k: x  # fallback sem barra
+    tqdm = lambda x, **k: x
 
 probs = []
 t0 = time.time()
